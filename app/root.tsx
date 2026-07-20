@@ -45,13 +45,38 @@ export function Layout({ children }: { children: React.ReactNode }) {
 export default function App() {
   return (
     <>
-      <header>
-        <nav>
-          <NavLink to="/">Home</NavLink>
-          <NavLink to="/tasks">Tasks</NavLink>
-        </nav>
+      <header className="bg-slate-900 text-white">
+        <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
+          <NavLink to="/" className="text-lg font-bold">
+            Task App
+          </NavLink>
+
+          <nav className="flex gap-4">
+            <NavLink
+              to="/"
+              className="text-sm font-medium text-slate-300 hover:text-white"
+            >
+              Home
+            </NavLink>
+            <NavLink
+              to="/tasks"
+              className="text-sm font-medium text-slate-300 hover:text-white"
+            >
+              Tasks
+            </NavLink>
+            <NavLink
+              to="/tasks/new"
+              className="text-sm font-medium text-slate-300 hover:text-white"
+            >
+              New Task
+            </NavLink>
+          </nav>
+        </div>
       </header>
-      <Outlet />
+
+      <div className="mx-auto max-w-4xl px-6 py-8">
+        <Outlet />
+      </div>
     </>
   );
 }
