@@ -6,6 +6,7 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useLocation,
 } from "react-router";
 
 import type { Route } from "./+types/root";
@@ -43,6 +44,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  const location = useLocation();
+  const message = location.state?.message;
   return (
     <>
       <header className="bg-slate-900 text-white">
@@ -73,6 +76,14 @@ export default function App() {
           </nav>
         </div>
       </header>
+
+      {message && (
+        <div className="border-b border-emerald-200 bg-emerald-50 px-6 py-3 text-sm font-medium text-emerald-800">
+          <div className="mx-auto max-w-4xl">
+            {message}
+          </div>
+        </div>
+      )}
 
       <div className="mx-auto max-w-4xl px-6 py-8">
         <Outlet />

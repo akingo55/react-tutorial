@@ -1,10 +1,7 @@
 import { useParams } from "react-router";
+import { getTasks } from "~/lib/tasks";
 
-const tasks = [
-  { id: "1", title: "Reactのコンポーネントを理解する" },
-  { id: "2", title: "React Routerで画面遷移する" },
-  { id: "3", title: "タスク一覧画面を作る" },
-];
+const tasks = getTasks();
 
 export default function TaskDetail() {
   const params = useParams();
