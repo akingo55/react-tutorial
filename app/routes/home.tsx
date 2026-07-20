@@ -10,13 +10,9 @@ export function meta({}: Route.MetaArgs) {
 
 export default function Home() {
   return (
-    <main>
-      <h1>Welcome to React Task App</h1>
+    <main className="space-y-6">
+      <h1 className="text-2xl font-bold text-slate-900">Welcome to React Task App</h1>
       <p>This is a simple task management app built with React and React Router.</p>
-
-      <nav>
-        <Link to="/tasks">View Tasks</Link>
-      </nav>
     </main>
   );
 }

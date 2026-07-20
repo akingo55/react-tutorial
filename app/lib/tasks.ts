@@ -35,3 +35,18 @@ export function addTask(title: string) {
 
   return newTask;
 }
+
+export function updateTaskCompleted(id: string, completed: boolean) {
+  const tasks = getTasks();
+
+  const nextTasks = tasks.map((task) => {
+    if (task.id === id) {
+      return { ...task, completed };
+    }
+
+    return task;
+  });
+
+  saveTasks(nextTasks);
+  return nextTasks;
+}

@@ -1,12 +1,17 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { getTasks } from "~/lib/tasks";
+import { updateTaskCompleted, getTasks } from "~/lib/tasks";
 
 export default function Tasks() {
-  const [tasks] = useState(() => getTasks());
+  const [tasks, setTasks] = useState(() => getTasks());
+
+  function handleCompletedChange(id: string, completed: boolean) {
+    const nextTasks = updateTaskCompleted(id, completed);
+    setTasks(nextTasks);
+  }
 
   return (
-    <main>
+    <main className="space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold text-slate-900">タスク一覧</h1>
         <Link
@@ -20,11 +25,22 @@ export default function Tasks() {
         {tasks.length === 0 ? (
           <p>登録されたタスクはありません。</p>
         ) : (
-          <ul>
+          <ul className="space-y-3">
             {tasks.map((task) => (
-              <li key={task.id}>
-                <input type="checkbox" checked={task.completed} readOnly />
-                <Link to={`/tasks/${task.id}`}>{task.title}</Link>
+              <li
+                key={task.id}
+                className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 shadow-sm"
+              >
+                <input
+                  type="checkbox"
+                  checked={task.completed}
+                  onChange={(event) => handleCompletedChange(task.id, event.target.checked)}
+                  className="h-4 w-4 rounded border-slate-300 text-slate-800 focus:ring-slate-500"
+                />
+                <Link
+                  to={`/tasks/${task.id}`}
+                  className={task.completed ? "text-slate-400 line-through" : "text-slate-900 hover:text-slate-600" }
+                >{task.title}</Link>
               </li>
             ))}
           </ul>
