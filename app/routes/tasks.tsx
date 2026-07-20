@@ -1,22 +1,26 @@
+import { useState } from "react";
 import { Link } from "react-router";
+import { getTasks } from "~/lib/tasks";
 
-const tasks = [
-  { id: 1, title: "タスク1", completed: false },
-  { id: 2, title: "タスク2", completed: true },
-  { id: 3, title: "タスク3", completed: false },
-]
 export default function Tasks() {
+  const [tasks] = useState(() => getTasks());
+
   return (
     <main>
       <h1>タスク一覧</h1>
-      <ul>
-        {tasks.map((task) => (
-          <li key={task.id}>
-            <input type="checkbox" checked={task.completed} readOnly />
-            <Link to={`/tasks/${task.id}`}>{task.title}</Link>
-          </li>
-        ))}
-      </ul>
+
+      {tasks.length === 0 ? (
+        <p>登録されたタスクはありません。</p>
+      ) : (
+        <ul>
+          {tasks.map((task) => (
+            <li key={task.id}>
+              <input type="checkbox" checked={task.completed} readOnly />
+              <Link to={`/tasks/${task.id}`}>{task.title}</Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </main>
   );
 }
