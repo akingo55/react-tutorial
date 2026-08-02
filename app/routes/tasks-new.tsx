@@ -11,11 +11,22 @@ export default function TaskNew() {
     const title = String(formData.get("title") || "").trim();
 
     if (!title) {
+      navigate("/tasks/new",{
+        replace: true,
+        state: {
+          message: "タスクを作成できませんでした",
+          type: "warning"
+        }});
       return;
     }
 
     addTask(title);
-    navigate("/tasks", { state: { message: "タスクを作成しました" } });
+    navigate("/tasks", {
+      state: {
+        message: "タスクを作成しました",
+        type: "success"
+      }
+    });
   }
 
   return (

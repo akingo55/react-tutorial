@@ -46,6 +46,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
 export default function App() {
   const location = useLocation();
   const message = location.state?.message;
+  const messageType = location.state?.type ?? "success";
+  const flashMessageClass =
+    messageType === "warning"
+      ? "border-b border-amber-200 bg-amber-50 px-6 py-3 text-sm font-medium text-amber-800"
+      : "border-b border-emerald-200 bg-emerald-50 px-6 py-3 text-sm font-medium text-emerald-800";
+
   return (
     <>
       <header className="bg-slate-900 text-white">
@@ -78,10 +84,8 @@ export default function App() {
       </header>
 
       {message && (
-        <div className="border-b border-emerald-200 bg-emerald-50 px-6 py-3 text-sm font-medium text-emerald-800">
-          <div className="mx-auto max-w-4xl">
-            {message}
-          </div>
+        <div className={flashMessageClass}>
+           <div className="mx-auto max-w-4xl">{message}</div>
         </div>
       )}
 
