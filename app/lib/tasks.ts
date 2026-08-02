@@ -50,3 +50,11 @@ export function updateTaskCompleted(id: string, completed: boolean) {
   saveTasks(nextTasks);
   return nextTasks;
 }
+
+export function deleteTask(id: string) {
+  const tasks = getTasks();
+  const nextTasks = tasks.filter((task) => task.id !== id);
+
+  saveTasks(nextTasks);
+  return nextTasks;
+}

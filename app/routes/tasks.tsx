@@ -1,13 +1,35 @@
 import { useState } from "react";
-import { Link } from "react-router";
-import { updateTaskCompleted, getTasks } from "~/lib/tasks";
+import { Link, useNavigate } from "react-router";
+import { updateTaskCompleted, getTasks, deleteTask } from "~/lib/tasks";
 
 export default function Tasks() {
   const [tasks, setTasks] = useState(() => getTasks());
+  const navigate = useNavigate();
 
   function handleCompletedChange(id: string, completed: boolean) {
     const nextTasks = updateTaskCompleted(id, completed);
     setTasks(nextTasks);
+
+    navigate("/tasks", {
+      replace: true,
+      state: {
+        message: "タスクを完了にしました",
+        type: "success"
+      }
+    })
+  }
+
+  function handleDelete(id: string) {
+    const nextTasks = deleteTask(id)
+    setTasks(nextTasks);
+
+    navigate("/tasks", {
+      replace: true,
+      state: {
+        message: "タスクを削除しました",
+        type: "success"
+      }
+    })
   }
 
   return (
@@ -41,6 +63,14 @@ export default function Tasks() {
                   to={`/tasks/${task.id}`}
                   className={task.completed ? "text-slate-400 line-through" : "text-slate-900 hover:text-slate-600" }
                 >{task.title}</Link>
+
+                <button
+                  type="button"
+                  onClick={() => handleDelete(task.id)}
+                  className="ml-auto rounded-md border border-red-200 px-3 py-1 text-sm font-medium text-red-700 hover:bg-red-50">
+                  削除
+                </button>
+
               </li>
             ))}
           </ul>
