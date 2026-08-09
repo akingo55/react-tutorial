@@ -2,6 +2,8 @@ export type Task = {
   id: string;
   title: string;
   completed: boolean;
+  description?: string;
+  dueDate?: string;
 };
 
 const STORAGE_KEY = "tasks";
@@ -20,13 +22,15 @@ export function saveTasks(tasks: Task[]) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
 }
 
-export function addTask(title: string) {
+export function addTask(title: string, description?: string, dueDate?: string): Task {
   const tasks = getTasks();
 
   const newTask: Task = {
     id: crypto.randomUUID(),
     title,
     completed: false,
+    description,
+    dueDate,
   };
 
   const nextTasks = [...tasks, newTask];

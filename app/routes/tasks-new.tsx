@@ -9,6 +9,8 @@ export default function TaskNew() {
 
     const formData = new FormData(event.currentTarget);
     const title = String(formData.get("title") || "").trim();
+    const description = String(formData.get("description") || "").trim();
+    const dueDate = String(formData.get("dueDate") || "")
 
     if (!title) {
       navigate("/tasks/new",{
@@ -20,7 +22,7 @@ export default function TaskNew() {
       return;
     }
 
-    addTask(title);
+    addTask(title, description || undefined, dueDate || undefined);
     navigate("/tasks", {
       state: {
         message: "タスクを作成しました",
@@ -56,6 +58,38 @@ export default function TaskNew() {
             name="title"
             placeholder="例: React Router の復習をする"
             className="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200"
+          />
+        </div>
+
+        <div className="space-y-2">
+          <label
+            htmlFor="description"
+            className="block text-sm font-medium text-slate-700"
+          >
+            詳細
+          </label>
+
+          <textarea
+            id="description"
+            name="description"
+            placeholder="タスクの詳細を入力してください"
+            className="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200"
+          />
+        </div>
+
+        <div className="space-y-2">
+          <label
+            htmlFor="dueDate"
+            className="block text-sm font-medium text-slate-700"
+          >
+            締切日
+          </label>
+
+          <input
+            id="dueDate"
+            type="date"
+            name="dueDate"
+            className="block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200"
           />
         </div>
 

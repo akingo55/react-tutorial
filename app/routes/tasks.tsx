@@ -20,6 +20,10 @@ export default function Tasks() {
   }
 
   function handleDelete(id: string) {
+    if (!window.confirm("本当に削除しますか？")) {
+      return;
+    }
+
     const nextTasks = deleteTask(id)
     setTasks(nextTasks);
 
