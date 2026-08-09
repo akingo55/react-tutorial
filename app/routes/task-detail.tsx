@@ -1,11 +1,13 @@
 import { Link, useParams } from "react-router";
 import { getTasks } from "~/lib/tasks";
+import { getTodayInJst } from "~/lib/date";
 
 
 export default function TaskDetail() {
   const params = useParams();
   const tasks = getTasks();
   const task = tasks.find((t) => t.id === params.taskId);
+  const isOverdue = task && task.dueDate && task.dueDate < getTodayInJst();
 
   if (!task) {
     return (
@@ -39,15 +41,23 @@ export default function TaskDetail() {
           タスク一覧に戻る
         </Link>
 
-        <span
-          className={
-            task.completed
-              ? "rounded-md bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-700"
-              : "rounded-md bg-slate-100 px-3 py-1 text-sm font-medium text-slate-700"
-          }
-        >
-          {task.completed ? "完了" : "未完了"}
-        </span>
+        <div className="flex items-center gap-2">
+          { isOverdue && (
+            <span className="rounded-md bg-red-50 px-3 py-1 text-sm font-medium text-red-700">
+              締切日を超過しています
+            </span>
+          )}
+
+          <span
+            className={
+              task.completed
+                ? "rounded-md bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-700"
+                : "rounded-md bg-slate-100 px-3 py-1 text-sm font-medium text-slate-700"
+            }
+          >
+            {task.completed ? "完了" : "未完了"}
+          </span>
+        </div>
       </div>
 
       <section className="space-y-6 rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
