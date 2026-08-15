@@ -68,12 +68,21 @@ export default function Tasks() {
                   className={task.completed ? "text-slate-400 line-through" : "text-slate-900 hover:text-slate-600" }
                 >{task.title}</Link>
 
-                <button
-                  type="button"
-                  onClick={() => handleDelete(task.id)}
-                  className="ml-auto rounded-md border border-red-200 px-3 py-1 text-sm font-medium text-red-700 hover:bg-red-50">
-                  削除
-                </button>
+                <div className="ml-auto flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/tasks/${task.id}/edit`)}
+                    className="rounded-md border border-slate-200 px-3 py-1 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                    更新
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(task.id)}
+                    className="rounded-md border border-red-200 px-3 py-1 text-sm font-medium text-red-700 hover:bg-red-50">
+                    削除
+                  </button>
+                </div>
 
               </li>
             ))}

@@ -55,6 +55,20 @@ export function updateTaskCompleted(id: string, completed: boolean) {
   return nextTasks;
 }
 
+export function updateTask(id: string, title: string, description?: string, dueDate?: string) {
+  const tasks = getTasks();
+  const nextTasks = tasks.map((task) => {
+    if (task.id === id) {
+      return { ...task, title, description, dueDate };
+    }
+
+    return task;
+  });
+
+  saveTasks(nextTasks);
+  return nextTasks;
+}
+
 export function deleteTask(id: string) {
   const tasks = getTasks();
   const nextTasks = tasks.filter((task) => task.id !== id);
