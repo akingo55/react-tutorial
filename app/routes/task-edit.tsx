@@ -40,7 +40,7 @@ export default function TaskUpdate() {
     const dueDate = String(formData.get("dueDate") || "")
 
     if (!title) {
-      navigate(`/tasks/${taskId}`,{
+      navigate(`/tasks/${taskId}/edit`,{
         replace: true,
         state: {
           message: "タスクを更新できませんでした",
@@ -61,10 +61,7 @@ export default function TaskUpdate() {
   return (
     <main className="space-y-6">
       <header>
-        <h1 className="text-2xl font-bold text-slate-900">新しいタスク</h1>
-        <p className="mt-2 text-sm text-slate-600">
-          追加したいタスク名を入力してください。
-        </p>
+        <h1 className="text-2xl font-bold text-slate-900">「{task.title}」を更新する</h1>
       </header>
 
       <form
